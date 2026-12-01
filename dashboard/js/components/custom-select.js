@@ -21,6 +21,7 @@
      label     string, required
      iconHtml  optional trusted HTML (our own SVG strings) shown beside the label
      meta      optional small text on the right (e.g. "72%" or "New")
+     disabled  optional boolean — shown greyed out, can't be chosen, skipped by the keyboard
 
    KEYBOARD  ↓ ↑ move · Home/End jump · Enter/Space open or choose · Esc close · Tab closes
    Styles live in css/custom-select.css.
@@ -92,7 +93,7 @@ export class CustomSelect {
 
   renderMenu() {
     this.menu.innerHTML = this.options.map((o, i) => `
-      <li class="cselect-opt" role="option" id="${this.ids.option(i)}" aria-selected="${o.value === this.value}">
+      <li class="cselect-opt${o.disabled ? ' is-disabled' : ''}" role="option" id="${this.ids.option(i)}" aria-selected="${o.value === this.value}"${o.disabled ? ' aria-disabled="true"' : ''}>
         ${o.iconHtml ? `<span class="cselect-opt-icon" aria-hidden="true">${o.iconHtml}</span>` : ''}
         <span class="cselect-opt-name">${esc(o.label)}</span>
         ${o.meta ? `<span class="cselect-opt-meta">${esc(o.meta)}</span>` : ''}
@@ -135,9 +136,18 @@ export class CustomSelect {
       this.menu.scrollTop = el.offsetTop + el.offsetHeight - this.menu.clientHeight + 4;
   }
 
+  /** Move the highlight `dir` (+1/-1) steps from `from`, skipping disabled options. */
+  move(dir, from = this.activeIndex) {
+    const n = this.options.length;
+    for (let step = 1; step <= n; step++) {
+      const i = (((from + dir * step) % n) + n) % n;
+      if (!this.options[i].disabled) return this.setActive(i);
+    }
+  }
+
   choose(index) {
     const option = this.options[index];
-    if (!option) return;
+    if (!option || option.disabled) return;
     const changed = option.value !== this.value;
     this.value = option.value;
     [...this.menu.children].forEach((el, i) => el.setAttribute('aria-selected', String(i === index)));
@@ -167,10 +177,10 @@ export class CustomSelect {
   onKeydown(e) {
     const open = this.isOpen();
     switch (e.key) {
-      case 'ArrowDown': e.preventDefault(); open ? this.setActive(this.activeIndex + 1) : this.open(); break;
-      case 'ArrowUp':   e.preventDefault(); open ? this.setActive(this.activeIndex - 1) : this.open(); break;
-      case 'Home': if (open) { e.preventDefault(); this.setActive(0); } break;
-      case 'End':  if (open) { e.preventDefault(); this.setActive(this.options.length - 1); } break;
+      case 'ArrowDown': e.preventDefault(); open ? this.move(1) : this.open(); break;
+      case 'ArrowUp':   e.preventDefault(); open ? this.move(-1) : this.open(); break;
+      case 'Home': if (open) { e.preventDefault(); this.move(1, -1); } break;
+      case 'End':  if (open) { e.preventDefault(); this.move(-1, this.options.length); } break;
       case 'Enter':
       case ' ':    e.preventDefault(); open ? this.choose(this.activeIndex) : this.open(); break;
       case 'Escape': if (open) { e.preventDefault(); this.close(); } break;

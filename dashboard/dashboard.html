@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
   <link rel="stylesheet" href="./css/custom-select.css">
+  <link rel="stylesheet" href="./css/date-picker.css">
+  <link rel="stylesheet" href="./css/details-dialog.css">
   <link rel="stylesheet" href="./css/dashboard.css">
 </head>
 
@@ -64,8 +66,13 @@
 
       <!-- ===== Greeting (views/greeting.js) ===== -->
       <section class="hello fade-in" aria-labelledby="hi">
-        <h1 id="hi"><span id="hiGreet">Hello</span>, <button class="name" id="name" type="button" title="Change your details">Candidate</button></h1>
-        <p class="line"><span id="lineText"></span> <button class="linkbtn" id="setDate" type="button" hidden>Set your UTME details</button></p>
+        <div class="hello-row">
+          <img class="avatar" id="avatar" alt="Your profile picture" width="56" height="56" hidden>
+          <div>
+            <h1 id="hi"><span id="hiGreet">Hello</span>, <button class="name" id="name" type="button" title="Change your details">Candidate</button></h1>
+            <p class="line"><span id="lineText"></span> <button class="linkbtn" id="setDate" type="button" hidden>Set your UTME details</button></p>
+          </div>
+        </div>
       </section>
 
       <!-- ===== Start practice (views/start-practice.js) ===== -->
@@ -140,19 +147,67 @@
     <a href="#recent"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>Recent</a>
   </nav>
 
-  <!-- ===== Details dialog (views/details-dialog.js) ===== -->
+  <!-- ===== Details dialog (views/details-dialog.js) =====
+       Every control sits inside <fieldset id="dlgFields"> so the whole form can be disabled while saving. -->
   <dialog id="detailsDlg" aria-labelledby="dlgTitle">
-    <form method="dialog" id="detailsForm">
+    <form id="detailsForm" novalidate>
       <h2 id="dlgTitle">Your details</h2>
-      <label class="field">Name<input id="nameInput" type="text" maxlength="24" autocomplete="given-name"></label>
-      <label class="field">UTME date<input id="dateInput" type="date"></label>
-      <p class="dlg-note">Use of English is compulsory. Choose your other three subjects.</p>
-      <div id="comboFields"></div>
-      <p class="dlg-error" id="dlgError" role="alert" hidden></p>
+
+      <fieldset class="dlg-fields" id="dlgFields">
+
+        <!-- 1. Profile picture: choosing a file previews it and starts uploading immediately -->
+        <div class="field">
+          <div class="avatar-pick">
+            <button class="avatar-btn" id="avatarBtn" type="button" aria-label="Change profile picture" aria-describedby="avatarStatus">
+              <img id="avatarPreview" alt="" hidden>
+              <span class="avatar-fallback" id="avatarFallback" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+              <span class="avatar-progress" id="avatarProgress" hidden>0%</span>
+              <span class="avatar-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+            </button>
+            <div class="avatar-meta">
+              <b>Profile picture</b>
+              <span class="field-hint" id="avatarStatus">JPG, PNG or WebP · up to 5 MB</span>
+            </div>
+          </div>
+          <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp" hidden>
+          <p class="field-error" id="avatarError" role="alert" hidden></p>
+        </div>
+
+        <!-- 2. Username: letters and numbers only -->
+        <div class="field">
+          <label class="field-label" for="nameInput">Username</label>
+          <input id="nameInput" type="text" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="nameHint nameError">
+          <p class="field-hint" id="nameHint">Letters and numbers only, 3–24 characters.</p>
+          <p class="field-error" id="nameError" role="alert" hidden></p>
+        </div>
+
+        <!-- 3. UTME date: custom calendar (js/components/date-picker.js) -->
+        <div class="field">
+          <span class="field-label">UTME date</span>
+          <div id="datePicker"></div>
+          <p class="field-error" id="dateError" role="alert" hidden></p>
+        </div>
+
+        <!-- 4. Subjects 2–4: custom selects (js/components/custom-select.js) -->
+        <p class="dlg-note">Use of English is compulsory. Choose your other three subjects.</p>
+        <div class="field"><span class="field-label">Subject 2</span><div class="cselect--field" id="subjectField0"></div></div>
+        <div class="field"><span class="field-label">Subject 3</span><div class="cselect--field" id="subjectField1"></div></div>
+        <div class="field"><span class="field-label">Subject 4</span><div class="cselect--field" id="subjectField2"></div></div>
+        <p class="field-error" id="subjectError" role="alert" hidden></p>
+      </fieldset>
+
+      <!-- Red form-level error (save failed, upload still running, …) -->
+      <p class="dlg-status" id="dlgError" role="alert" hidden></p>
+
       <div class="dlg-actions">
-        <button class="btn btn-sm" value="save">Save</button>
-        <button class="btn btn-sm ghost" value="cancel">Cancel</button>
+        <button class="btn btn-sm" id="saveBtn" type="submit" data-state="idle">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <svg class="ic btn-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="btn-label">Save</span>
+        </button>
+        <button class="btn btn-sm ghost" id="cancelBtn" type="button">Cancel</button>
       </div>
+      <p class="sr-only" id="dlgLive" aria-live="polite"></p>
     </form>
   </dialog>
 

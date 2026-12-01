@@ -1,0 +1,122 @@
+/* ==========================================================================
+   details-dialog.css — the "Your details" modal (views/details-dialog.js)
+   Order: shell · fields · avatar · save button · status messages
+   ========================================================================== */
+
+/* ---------- Shell: centred horizontally AND vertically ----------
+   base.css resets `* { margin: 0 }`, which removes the browser's `margin: auto`
+   that centres a modal <dialog>. We restore it here. */
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(26rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: var(--s4);
+  background: var(--surface);
+  color: var(--label);
+  border: 0;
+  border-radius: var(--r-card);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .3);
+}
+dialog::backdrop { background: rgba(0, 0, 0, .4); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+dialog h2 { margin-bottom: var(--s3); font-size: var(--fs-heading); font-weight: 700; letter-spacing: -.02em; }
+
+/* <fieldset> lets us disable every control at once while saving */
+.dlg-fields { min-width: 0; margin: 0; padding: 0; border: 0; transition: opacity var(--ease); }
+.dlg-fields:disabled { opacity: .6; }
+
+/* ---------- Fields ---------- */
+.field { display: block; margin-bottom: var(--s3); }
+.field-label { display: block; margin-bottom: var(--s1); font-size: var(--fs-caption); font-weight: 600; color: var(--label-2); }
+.field-hint  { margin-top: var(--s1); font-size: var(--fs-caption); color: var(--label-2); }
+.field-error { margin-top: var(--s1); font-size: var(--fs-caption); font-weight: 600; color: var(--bad); }   /* red, per field */
+
+dialog input[type="text"] {
+  display: block;
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s2) var(--s3);
+  background: var(--fill);
+  color: var(--label);
+  font: 400 1rem/1.25 var(--font);
+  letter-spacing: inherit;
+  border: 0;
+  border-radius: var(--r-icon);
+}
+dialog input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--bad); }
+.dlg-note { margin: var(--s4) 0 var(--s3); font-size: var(--fs-caption); color: var(--label-2); }
+
+/* ---------- Avatar ---------- */
+.avatar-pick { display: flex; align-items: center; gap: var(--s3); }
+.avatar-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4.5rem; height: 4.5rem;
+  padding: 0;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.avatar-btn img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.avatar-fallback svg { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.avatar-badge {                                              /* little camera chip */
+  position: absolute;
+  right: -2px; bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 1.5rem; height: 1.5rem;
+  color: var(--on-primary);
+  background: var(--primary);
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+}
+.avatar-badge svg { width: .8rem; height: .8rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.avatar-progress {                                           /* dim overlay with % while uploading */
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 600 var(--fs-caption)/1 var(--font);
+  background: rgba(0, 0, 0, .55);
+  border-radius: 50%;
+}
+.avatar-meta { display: flex; flex-direction: column; min-width: 0; }
+.avatar-meta b { font-size: var(--fs-small); }
+.avatar-meta .is-ok { color: var(--ok); font-weight: 600; }
+
+/* ---------- Actions + save button states ----------
+   "Save" is first in the DOM so Enter submits it; row-reverse shows Cancel on the left. */
+.dlg-actions { display: flex; flex-direction: row-reverse; gap: var(--s2); }
+.dlg-actions .btn { flex: 1; }
+
+.btn-spinner, .btn-check { display: none; flex: none; }
+.btn-spinner {
+  width: 1rem; height: 1rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+.btn[data-state="loading"] .btn-spinner { display: inline-block; }
+.btn[data-state="success"] .btn-check { display: block; }
+.btn[data-state="loading"] { pointer-events: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Form-level message (red) ---------- */
+.dlg-status {
+  margin-bottom: var(--s3);
+  padding: var(--s2) var(--s3);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 12%, transparent);
+  border-radius: var(--r-icon);
+}

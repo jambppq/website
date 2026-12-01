@@ -15,6 +15,8 @@ Run locally (ES modules need a server, `file://` won't work):
       base.css                reset, layout grid, a11y, motion
       components.css          buttons, cards, progress bars, dialog
       custom-select.css       styles for the reusable dropdown
+      date-picker.css         styles for the calendar picker
+      details-dialog.css      the "Your details" modal
       dashboard.css           page sections + responsive rules
     js/
       main.js                 entry point (wiring only)
@@ -25,6 +27,9 @@ Run locally (ES modules need a server, `file://` won't work):
       utils.js                helpers
       data/subject-icons.js   SVG icon per subject (+ getSubjectIcon)
       components/custom-select.js   reusable accessible dropdown
+      components/date-picker.js     reusable calendar picker
+      services/avatar-upload.js     validate, resize, upload profile picture
+      services/profile.js           saves the profile (async: loading → success → error)
       views/                  greeting, stats, scores, recent, start-practice, details-dialog
       chrome.js               header hairline, active nav, scroll reveal
 
@@ -32,3 +37,6 @@ Run locally (ES modules need a server, `file://` won't work):
 - Add a subject: add its name to `ELECTIVES` (config.js) and an entry in `SUBJECTS` (data/subject-icons.js).
 - Add a year: change `LAST_YEAR` in config.js.
 - New dropdown: `new CustomSelect({ root, label, onChange })` then `.setOptions([...])`.
+- Profile picture backend: set `AVATAR_UPLOAD_URL` in config.js. The server receives multipart field `avatar`
+  and must reply JSON `{ "url": "https://…" }`. Leave it `''` to keep the picture on the device only.
+- Real profile API: add your `fetch` where the `HOOK` comment is in services/profile.js.

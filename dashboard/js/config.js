@@ -26,3 +26,18 @@ export const DAY_MS = 864e5;
 
 /* Open the page with ?demo to preview sample data (nothing is saved). */
 export const DEMO = new URLSearchParams(location.search).has('demo');
+
+/* ---------- Profile ("Your details" dialog) ---------- */
+export const USERNAME_MIN = 3;
+export const USERNAME_MAX = 24;                       // letters + numbers only
+
+export const UTME_MAX_DAYS_AHEAD = 730;               // how far ahead the date picker allows
+
+/* Profile picture.
+   AVATAR_UPLOAD_URL = ''  -> the (resized) photo is kept on this device only.
+   AVATAR_UPLOAD_URL = '/api/avatar' -> photo is POSTed as multipart field "avatar"
+                          and the server must answer JSON: { "url": "https://…" } */
+export const AVATAR_UPLOAD_URL = '';
+export const AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+export const AVATAR_MAX_BYTES = 5 * 1024 * 1024;      // picked file limit (we resize before sending)
+export const AVATAR_SIZE = 256;                       // final square size in px

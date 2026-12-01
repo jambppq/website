@@ -15,7 +15,11 @@ function greetingForHour(hour) {
 }
 
 export function renderGreeting() {
-  const { name, examDate } = store.data;
+  const { name, examDate, avatar } = store.data;
+
+  const pic = $('avatar');
+  pic.hidden = !avatar;
+  if (avatar) pic.src = avatar;
   $('hiGreet').textContent = greetingForHour(new Date().getHours());
   $('name').textContent = name || 'Candidate';
 

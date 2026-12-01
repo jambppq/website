@@ -3,13 +3,14 @@
 
    Shape of store.data:
      {
-       name:     string,
+       name:     string,                           // shown as the username
+       avatar:   string,                           // picture URL (or data: URL), '' = none
        combo:    [elective, elective, elective],   // English is implied
        examDate: 'YYYY-MM-DD' | '',
        results:  [{ t: timestamp, s: subject, c: correct, n: total, y?: year }]
      }
 
-   RULE: this page only WRITES name / combo / examDate. `results` is written by
+   RULE: this page only WRITES name / avatar / combo / examDate. `results` is written by
    the practice page, so save() merges into the latest stored copy and never
    overwrites results saved in another tab.
    ========================================================================== */
@@ -22,6 +23,7 @@ function demoData() {
   const mk = (ago, s, c, n, y) => ({ t: daysAgo(ago).getTime(), s, c, n, y });
   return {
     name: 'Ada',
+    avatar: '',
     combo: DEFAULT_COMBO,
     examDate: dayKey(daysAgo(-175)),
     results: [
@@ -61,6 +63,7 @@ function loadData() {
     .map(r => ({ ...r, t: +r.t, n: +r.n, c: Math.min(Math.max(+r.c || 0, 0), +r.n) }));   // clamp bad scores
   return {
     name: typeof raw.name === 'string' ? raw.name : '',
+    avatar: typeof raw.avatar === 'string' && /^(data:image\/|https?:|\/)/.test(raw.avatar) ? raw.avatar : '',
     combo: normalizeCombo(raw.combo),
     examDate: validDate(raw.examDate || raw.date),   // `date` = older field name
     results
@@ -80,6 +83,7 @@ export const store = {
     try {
       const latest = readStore();
       latest.name = this.data.name;
+      latest.avatar = this.data.avatar;
       latest.combo = this.data.combo;
       latest.examDate = this.data.examDate;
       delete latest.date;

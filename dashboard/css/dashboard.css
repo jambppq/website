@@ -71,6 +71,8 @@ nav { display: flex; align-items: center; justify-content: space-between; height
 
 /* ---------- 2. Greeting ---------- */
 .hello { padding-top: var(--s2); }
+.hello-row { display: flex; align-items: center; gap: var(--s3); }
+.avatar { flex: none; width: 3.5rem; height: 3.5rem; background: var(--fill); border-radius: 50%; object-fit: cover; }
 .hello h1 { font-size: var(--fs-display); font-weight: 700; line-height: 1.15; letter-spacing: -.026em; }
 .hello .line { margin-top: var(--s2); max-width: 60ch; color: var(--label-2); }
 

@@ -1,6 +1,6 @@
 /* ==========================================================================
    components.css — small reusable pieces: buttons, cards, progress bars,
-   notices, inline icons, and the details dialog.
+   notices and inline icons. (The details dialog lives in details-dialog.css.)
    ========================================================================== */
 
 /* ---------- Buttons ---------- */
@@ -114,48 +114,6 @@
   border-radius: var(--r-icon);
 }
 .subj-icon svg { width: 1.375rem; height: 1.375rem; }
-
-/* ---------- Details dialog ---------- */
-dialog {
-  width: min(24rem, calc(100% - 2rem));
-  max-height: calc(100dvh - 2rem);
-  overflow-y: auto;
-  padding: var(--s4);
-  background: var(--surface);
-  color: var(--label);
-  border: 0;
-  border-radius: var(--r-card);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, .3);
-}
-dialog::backdrop {
-  background: rgba(0, 0, 0, .4);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-}
-dialog h2 { margin-bottom: var(--s3); font-size: var(--fs-heading); font-weight: 700; letter-spacing: -.02em; }
-
-.field { display: block; margin-bottom: var(--s3); font-size: var(--fs-caption); font-weight: 600; color: var(--label-2); }
-.field > * { margin-top: var(--s1); }
-
-dialog input,
-dialog select {
-  display: block;
-  width: 100%;
-  min-height: var(--tap);
-  padding: var(--s2) var(--s3);
-  background: var(--fill);
-  color: var(--label);
-  font: 400 1rem/1.25 var(--font);
-  letter-spacing: inherit;
-  border: 0;
-  border-radius: var(--r-icon);
-}
-.dlg-note  { margin-bottom: var(--s3); font-size: var(--fs-caption); color: var(--label-2); }
-.dlg-error { margin-bottom: var(--s3); font-size: var(--fs-small); font-weight: 600; color: var(--bad); }
-
-/* "Save" is first in the DOM so Enter submits it; row-reverse shows Cancel on the left */
-.dlg-actions { display: flex; flex-direction: row-reverse; gap: var(--s2); }
-.dlg-actions .btn { flex: 1; }
 
 /* ---------- Hover (pointer devices only, so touch screens don't get sticky hovers) ---------- */
 @media (hover: hover) {

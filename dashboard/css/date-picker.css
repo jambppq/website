@@ -1,0 +1,85 @@
+/* ==========================================================================
+   date-picker.css — styles for js/components/date-picker.js
+   ========================================================================== */
+
+.dpicker { position: relative; }
+
+.dpicker-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s2) var(--s3);
+  background: var(--fill);
+  color: var(--label);
+  font: 400 1rem/1.25 var(--font);
+  letter-spacing: inherit;
+  text-align: left;
+  border: 0;
+  border-radius: var(--r-icon);
+  cursor: pointer;
+}
+.dpicker-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dpicker-text.is-placeholder { color: var(--label-2); }
+.dpicker-chevron {
+  width: .75rem; height: .5rem; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform var(--ease);
+}
+.dpicker-btn[aria-expanded="true"] .dpicker-chevron { transform: rotate(180deg); }
+
+/* Panel sits in the normal flow (pushes the form down instead of floating) */
+.dpicker-panel { margin-top: var(--s2); padding: var(--s2); border: .5px solid var(--sep); border-radius: 1rem; }
+
+.dpicker-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s2); }
+.dpicker-title { font-weight: 600; }
+.dpicker-nav {
+  display: grid;
+  place-items: center;
+  width: 2.5rem; height: 2.5rem;
+  color: var(--label);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.dpicker-nav:disabled { opacity: .3; cursor: default; }
+
+.dpicker-weekdays, .dpicker-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.dpicker-weekdays span { padding-block: var(--s1); font-size: var(--fs-caption); font-weight: 600; text-align: center; color: var(--label-2); }
+
+.dpicker-day, .dpicker-blank { aspect-ratio: 1; min-height: 2.25rem; }
+.dpicker-day {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--label);
+  font: 500 var(--fs-small)/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.dpicker-day.is-today { box-shadow: inset 0 0 0 1.5px var(--primary); }
+.dpicker-day.is-selected { color: var(--on-primary); background: var(--primary); font-weight: 700; }
+.dpicker-day:disabled { opacity: .3; cursor: default; }
+
+.dpicker-foot { display: flex; justify-content: flex-end; margin-top: var(--s2); }
+.dpicker-clear {
+  padding: var(--s1) var(--s3);
+  color: var(--primary);
+  font: 600 var(--fs-caption)/1.25 var(--font);
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+.dpicker-clear:disabled { opacity: .4; cursor: default; }
+
+@media (hover: hover) {
+  .dpicker-btn:hover { background: var(--sep); }
+  .dpicker-nav:not(:disabled):hover, .dpicker-day:not(:disabled):not(.is-selected):hover { background: var(--fill); }
+}

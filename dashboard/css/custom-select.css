@@ -89,7 +89,17 @@
 .cselect-opt[aria-selected="true"] .cselect-opt-name { font-weight: 600; }
 .cselect-opt-meta { flex: none; font-size: var(--fs-caption); color: var(--label-2); font-variant-numeric: tabular-nums; }
 
+/* Disabled option (e.g. a subject already picked elsewhere) */
+.cselect-opt.is-disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- Variant: form field (used in the details dialog) ----------
+   Looks like an input, and the menu opens IN the page flow so a scrolling modal never clips it. */
+.cselect--field .cselect-btn { background: var(--fill); color: var(--label); border-radius: var(--r-icon); }
+.cselect--field .cselect-menu { position: static; margin-top: var(--s2); max-height: 14rem; box-shadow: none; }
+
 @media (hover: hover) {
+  .cselect-opt.is-disabled:hover { background: transparent; }
+  .cselect--field .cselect-btn:hover { background: var(--sep); }
   .cselect-btn:hover { background: rgba(255, 255, 255, .2); }
   .cselect-opt:hover { background: var(--fill); }
 }
