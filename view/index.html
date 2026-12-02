@@ -517,6 +517,10 @@
       color: var(--muted)
     }
 
+    .tl button:last-child:nth-child(odd) {
+      grid-column: 1 / -1
+    }
+
     body:has(dialog[open]) {
       overflow: hidden
     }
@@ -1183,6 +1187,112 @@
       }
     }
 
+    .sm {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem
+    }
+
+    .sm .ic {
+      width: 1rem;
+      height: 1rem
+    }
+
+    .fig {
+      margin: 0 0 1rem;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 1rem
+    }
+
+    .fig:not(.ld):not(.er) {
+      min-height: 10rem;
+      background: linear-gradient(100deg, var(--line) 30%, color-mix(in srgb, var(--line) 40%, var(--sheet)) 50%, var(--line) 70%) 0 0/200% 100%;
+      animation: sk 1.2s linear infinite
+    }
+
+    .zoom {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in
+    }
+
+    .fig.ld .zoom {
+      background: #fff
+    }
+
+    .zoom img {
+      display: block;
+      width: 100%;
+      max-height: 22rem;
+      margin: auto;
+      object-fit: contain
+    }
+
+    .zoom .ic {
+      position: absolute;
+      right: .6rem;
+      bottom: .6rem;
+      width: 2.1rem;
+      height: 2.1rem;
+      padding: .45rem;
+      color: #fff;
+      background: var(--final);
+      border-radius: 50%;
+      box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .5)
+    }
+
+    .fig figcaption {
+      padding: .4rem .8rem;
+      font-size: .78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line)
+    }
+
+    .ferr {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .6rem;
+      padding: 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    .ferr svg {
+      width: 5rem;
+      height: 4rem
+    }
+
+    .ferr .sl {
+      stroke: var(--bad)
+    }
+
+    #dg {
+      width: min(60rem, calc(100% - 1.5rem))
+    }
+
+    #dgi {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100dvh - 9rem);
+      margin: auto;
+      object-fit: contain;
+      background: #fff;
+      border-radius: .75rem
+    }
+
+    a.sm {
+      text-decoration: none;
+      color: var(--ink)
+    }
+
     @media (max-height:640px) {
       .ck button {
         min-height: 2.4rem
@@ -1223,7 +1333,8 @@
       <h1 id="h1">Loading…</h1>
       <p id="sub">Reading the question paper.</p>
     </div>
-    <p class="nt" id="nt" hidden><span id="nm"></span><button class="sm" id="op">Open a JSON file</button></p>
+    <p class="nt" id="nt" hidden><span id="nm"></span><a class="sm" href="load.html">Load a paper</a><button class="sm"
+        id="sp" hidden>Try a sample</button></p>
     <div class="gs">
       <div><small>Level <span id="gl">1</span></small><b id="gxp">0 / 100 XP</b>
         <div class="xb"><i id="gb"></i></div>
@@ -1256,7 +1367,7 @@
           <path d="M12 9v4l2.5 2M9 2h6" />
         </svg><span id="qzt">Start quiz</span></button></div>
   </nav>
-  <input type="file" id="fi" accept=".json,application/json" hidden>
+
   <dialog id="dk">
     <div class="dh">Study tools<button class="ib" data-c aria-label="Close">✕</button></div>
     <div class="db">
@@ -1282,11 +1393,12 @@
             <circle cx="7" cy="18" r="2" />
             <circle cx="17" cy="16" r="2" />
           </svg><b id="snt">Sound on</b><small>Right and wrong tones</small></button>
-        <button id="op2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
-          </svg><b>Open paper</b><small>Load a JSON file</small></button>
       </div>
     </div>
+  </dialog>
+  <dialog id="dg">
+    <div class="dh">Diagram<button class="ib" data-c aria-label="Close">✕</button></div>
+    <div class="db"><img id="dgi" alt=""></div>
   </dialog>
   <dialog id="dz">
     <div class="dh">Reset progress?<button class="ib" data-c aria-label="Close">✕</button></div>
@@ -1353,9 +1465,31 @@
     const oc = o => typeof o === "string" ? o : o && o.content;
     const cor = q => { const a = txt(q.Answer && q.Answer.content).toLowerCase(); let i = q.Question.options.findIndex(o => txt(oc(o)).toLowerCase() === a); if (i < 0 && /^[a-j]$/.test(a)) i = L.toLowerCase().indexOf(a); return i };
 
+    const IC = p => "<svg class='ic' viewBox='0 0 24 24' aria-hidden='true'>" + p + "</svg>";
+    const ICO = { zoom: IC("<circle cx='11' cy='11' r='6'/><path d='M20 20l-4-4M11 8v6M8 11h6'/>"), listen: IC("<path d='M4 9v6h4l5 4V5L8 9H4z'/><path d='M16.5 8.5a5 5 0 0 1 0 7'/>"), stop: IC("<rect x='6' y='6' width='12' height='12' rx='2'/>"), search: IC("<circle cx='11' cy='11' r='6.5'/><path d='M16 16l4.5 4.5'/>"), hint: IC("<path d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'/>"), book: IC("<path d='M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z'/>"), eye: IC("<path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/>"), next: IC("<path d='M5 12h14M13 6l6 6-6 6'/>"), retry: IC("<path d='M3 12a9 9 0 1 0 3-6.7'/><path d='M3 4v5h5'/>") };
+
+    /* ---- diagrams: files live on the media host ---- */
+    const IMG = "https://media.jamb-pq.osiaru.top/question-img/";
+    const media = c => { const s = String(c || ""); return /^(https?:|data:image)/i.test(s) ? s : IMG + s.replace(/^[/]+/, "") };
+    const imgSrc = q => { const v = q.image || q.img || q.Question.image, c = v && (typeof v === "string" ? v : v.content); return c ? media(c) : "" };
+    let FIG = {}, RT = {};
+    function errBox() { const d = E("div", "ferr"); d.innerHTML = "<svg viewBox='0 0 80 64' aria-hidden='true'><rect x='6' y='6' width='68' height='46' rx='6' fill='none' stroke='currentColor' stroke-width='3'/><circle cx='25' cy='22' r='5' fill='currentColor'/><path d='M10 46l18-16 12 10 10-8 20 14' fill='none' stroke='currentColor' stroke-width='3' stroke-linejoin='round'/><path class='sl' d='M12 58L68 4' stroke-width='4' stroke-linecap='round'/></svg><span>This diagram could not be loaded.</span><button class='sm' data-a='retry'>" + ICO.retry + "Try again</button>"; return d }
+    function fig(q, n) {
+      const k = q._i; if (FIG[k]) return FIG[k]; let src = imgSrc(q); if (!src) return null;
+      if (RT[k] && !/^data:/.test(src)) src += (src.includes("?") ? "&" : "?") + "r=" + Date.now();
+      const f = E("figure", "fig"), b = E("button", "zoom"), im = new Image();
+      b.type = "button"; b.dataset.a = "zoom"; b.setAttribute("aria-label", "Enlarge diagram");
+      im.alt = "Diagram for question " + (n + 1); im.decoding = "async"; im.loading = "lazy";
+      im.onload = () => f.classList.add("ld"); im.onerror = () => { f.classList.add("er"); f.replaceChildren(errBox()) }; im.src = src;
+      b.append(im); b.insertAdjacentHTML("beforeend", ICO.zoom); f.append(b, E("figcaption", null, "Diagram · tap to enlarge"));
+      return FIG[k] = f;
+    }
+    const PLOUGH = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'><rect width='320' height='180' rx='12' fill='#fbfaf5'/><path d='M12 152H308' stroke='#9aa89f' stroke-width='2' stroke-dasharray='5 5'/><path d='M44 64L218 94' stroke='#10221a' stroke-width='7' stroke-linecap='round'/><circle cx='38' cy='63' r='8' fill='none' stroke='#10221a' stroke-width='4'/><path d='M218 94L298 40' stroke='#10221a' stroke-width='6' stroke-linecap='round'/><path d='M298 40l16-6' stroke='#10221a' stroke-width='8' stroke-linecap='round'/><path d='M202 97L196 132' stroke='#10221a' stroke-width='6' stroke-linecap='round'/><path d='M190 104q44 2 64 36q-44 6-72-14z' fill='#0d5c3a'/><path d='M150 148L196 130L214 148z' fill='#f4c430' stroke='#10221a' stroke-width='3' stroke-linejoin='round'/><g stroke='#0d5c3a' stroke-width='1.5'><path d='M155 122L172 141'/><path d='M262 122L240 130'/><path d='M244 48L256 68'/><path d='M38 41V55'/></g><g fill='#fff' stroke='#0d5c3a' stroke-width='2'><circle cx='152' cy='112' r='11'/><circle cx='272' cy='118' r='11'/><circle cx='240' cy='38' r='11'/><circle cx='38' cy='30' r='11'/></g><g font-family='Arial' font-size='13' font-weight='700' fill='#0d5c3a' text-anchor='middle'><text x='152' y='116.5'>I</text><text x='272' y='122.5'>II</text><text x='240' y='42.5'>III</text><text x='38' y='34.5'>IV</text></g></svg>";
+
     const SAMPLE = [{ type: "head", subject: { display_name: "Sample", slug: "sample" }, year: "2020" },
     { id: "s1", type: "Question", topics: ["Algebra"], Question: { type: "OBJ", content: "<p>If 3x + 5 = 20, what is the value of x?</p>", options: [{ content: "3" }, { content: "5" }, { content: "7" }, { content: "15" }] }, Answer: { content: "5" }, Hint: { content: "Subtract 5 from both sides first." }, Explanation: { key_concepts: [{ term: "Linear equation", definition: "An equation where the unknown appears only to the first power." }], steps: [{ title: "Isolate the term", explanation: "3x = 20 − 5 = 15." }, { title: "Divide by 3", explanation: "x = 15 ÷ 3 = 5." }], summary: "The answer is 5." } },
-    { id: "s2", type: "Question", topics: ["Roles of Government and NGOs in Agricultural Development"], Question: { type: "OBJ", content: "<p>Which of the following is not the role of government in agricultural production?</p>", options: [{ content: "provision of loans and credits" }, { content: "building of storage facilities" }, { content: "establishment of efficient marketing outlets" }, { content: "provision of labour" }] }, Answer: { content: "provision of labour" }, Hint: { content: "Think about which activity is usually handled by individuals or private entities rather than the state." }, Explanation: { key_concepts: [{ term: "provision of labour", definition: "Governments do not directly supply labour to individual farms." }], steps: [{ title: "Check each option", explanation: "Loans, storage and marketing outlets are all typical government support for farmers." }, { title: "Spot the odd one", explanation: "Labour comes from farmers themselves or private recruiters, so it is not a government role." }], summary: "Provision of labour is the option that is not a government role." } }];
+    { id: "s2", type: "Question", topics: ["Roles of Government and NGOs in Agricultural Development"], Question: { type: "OBJ", content: "<p>Which of the following is not the role of government in agricultural production?</p>", options: [{ content: "provision of loans and credits" }, { content: "building of storage facilities" }, { content: "establishment of efficient marketing outlets" }, { content: "provision of labour" }] }, Answer: { content: "provision of labour" }, Hint: { content: "Think about which activity is usually handled by individuals or private entities rather than the state." }, Explanation: { key_concepts: [{ term: "provision of labour", definition: "Governments do not directly supply labour to individual farms." }], steps: [{ title: "Check each option", explanation: "Loans, storage and marketing outlets are all typical government support for farmers." }, { title: "Spot the odd one", explanation: "Labour comes from farmers themselves or private recruiters, so it is not a government role." }], summary: "Provision of labour is the option that is not a government role." } },
+    { id: "s3", type: "Question", topics: ["Farm Tools and Implements"], image: { content: "data:image/svg+xml;utf8," + encodeURIComponent(PLOUGH) }, Question: { type: "OBJ", content: "<p>The diagram above shows parts of a plough.<br>The part labelled I is the</p>", options: [{ content: "hitch" }, { content: "handle" }, { content: "plough share" }, { content: "mould board" }] }, Answer: { content: "plough share" }, Hint: { content: "It is the pointed part that cuts into the soil." }, Explanation: { key_concepts: [{ term: "Plough share", definition: "The pointed blade that cuts and lifts the soil at the bottom of the plough." }], steps: [{ title: "Locate label I", explanation: "It points to the pointed blade at the bottom front of the plough." }, { title: "Match the part", explanation: "The blade that cuts the soil is the plough share." }], summary: "Label I is the plough share." } }];
 
     let ALL = [], VIEW = [], mode = "study", P = {}, D = {}, H = {}, sub = false, strict = false, topic = "", meta = {}, math = false, mp, T, left = 0, last = {};
     const tts = "speechSynthesis" in window;
@@ -1370,14 +1504,14 @@
       const hd = data.find(x => x && x.type === "head") || {};
       ALL = data.filter(x => x && x.Question && Array.isArray(x.Question.options) && x.Question.options.length > 1);
       if (!ALL.length) throw Error("No multiple-choice questions found in this file.");
-      ALL.forEach((q, i) => { q._i = i; q._c = cor(q) });
+      FIG = {}; RT = {}; ALL.forEach((q, i) => { q._i = i; q._c = cor(q) });
       const s = hd.subject || ALL[0].subject || {};
       meta = { label: s.display_name || String(s.slug || "Practice").replace(/-/g, " "), year: hd.year || ALL[0].year || "" };
       const j = JSON.stringify(data); math = j.includes("\\\\(") || j.includes("\\\\[") || j.includes("$$");
       const t = (meta.label + " " + meta.year).trim();
       document.title = t + " · JAMB PQ"; $("#ttl").textContent = t; $("#h1").textContent = t + " past questions";
       $("#sub").textContent = ALL.length + " questions · tap an option to check it";
-      $("#nt").hidden = !note; if (note) $("#nm").textContent = "Showing a sample paper because view.json wasn’t found.";
+      $("#nt").hidden = !note; if (note) { $("#nm").textContent = "Showing a sample paper."; $("#sp").hidden = true }
       topic = ""; mode = "study"; clearInterval(T); $("#tm").hidden = true; reset();
     }
     function reset() { P = {}; D = {}; H = {}; sub = false; VIEW = topic ? ALL.filter(q => (q.topics || []).includes(topic)) : ALL; render(); dockUI(); scrollTo(0, 0) }
@@ -1387,19 +1521,19 @@
     function refresh(k) { const n = VIEW.findIndex(q => q._i === k), old = $('[data-k="' + k + '"]'), nv = card(VIEW[n], n); old.replaceWith(nv); typeset(nv); bar() }
     function card(q, n) {
       const k = q._i, done = D[k] || sub, a = E("article", "q"); a.dataset.k = k;
-      a.innerHTML = '<div class="qh"><b>' + (n + 1) + ' / ' + VIEW.length + '</b><span>' + esc((q.topics || [])[0]) + '</span>' + (tts ? '<button class="sm" data-a="read">' + (spk === k ? "Stop" : "Listen") + '</button>' : '') + '<button class="sm" data-a="g">Google</button></div><div class="qt rich">' + clean(q.Question.content) + '</div>';
-      const g = E("div");
+      a.innerHTML = '<div class="qh"><b>' + (n + 1) + ' / ' + VIEW.length + '</b><span>' + esc((q.topics || [])[0]) + '</span>' + (tts ? '<button class="sm" data-a="read">' + (spk === k ? ICO.stop + "Stop" : ICO.listen + "Listen") + '</button>' : '') + '<button class="sm" data-a="g">' + ICO.search + 'Google</button></div><div class="qt rich">' + clean(q.Question.content) + '</div>';
+      const fg = fig(q, n); if (fg) a.querySelector(".qt").before(fg); const g = E("div");
       q.Question.options.forEach((o, i) => {
         const b = E("button", "o"), r = done && i === q._c, w = done && P[k] === i && i !== q._c; b.dataset.i = i; b.disabled = !!done;
         if (P[k] === i && !done) b.classList.add("sel"); if (r) b.classList.add("right"); if (w) b.classList.add("wrong");
-        b.innerHTML = '<span class="b">' + (r ? "✓" : w ? "✕" : L[i]) + '</span><span class="t rich">' + (o && o.type === "image" ? '<img src="' + esc(o.content) + '" alt="">' : clean(oc(o))) + '</span>'; g.append(b)
+        b.innerHTML = '<span class="b">' + (r ? "✓" : w ? "✕" : L[i]) + '</span><span class="t rich">' + (o && o.type === "image" ? '<img src="' + esc(media(o.content)) + '" alt="">' : clean(oc(o))) + '</span>'; g.append(b)
       });
       a.append(g);
       if (done) { const ok = P[k] === q._c; a.insertAdjacentHTML("beforeend", '<div class="fb ' + (ok ? "ok" : "no") + '">' + (ok ? "✓ Correct" : P[k] == null ? "Answer revealed" : "✕ Not quite") + (ok ? "" : ' · Answer: ' + L[q._c]) + '</div>') }
       const hasH = q.Hint && q.Hint.content && (mode === "study" || !strict), ac = E("div", "ac");
-      if (hasH) ac.innerHTML += '<button class="sm" data-a="hint">' + (H[k] ? "Hide hint" : "Hint") + '</button>';
-      if (mode === "study" || sub) { ac.innerHTML += '<button class="sm" data-a="exp">Explanation</button>'; if (!done) ac.innerHTML += '<button class="sm" data-a="show">Show answer</button>' }
-      if (done && mode === "study" && n < VIEW.length - 1) ac.innerHTML += '<button class="sm nx" data-a="next">Next →</button>';
+      if (hasH) ac.innerHTML += '<button class="sm" data-a="hint">' + ICO.hint + (H[k] ? "Hide hint" : "Hint") + '</button>';
+      if (mode === "study" || sub) { ac.innerHTML += '<button class="sm" data-a="exp">' + ICO.book + 'Explanation</button>'; if (!done) ac.innerHTML += '<button class="sm" data-a="show">' + ICO.eye + 'Show answer</button>' }
+      if (done && mode === "study" && n < VIEW.length - 1) ac.innerHTML += '<button class="sm nx" data-a="next">Next' + ICO.next + '</button>';
       if (H[k] && hasH) a.insertAdjacentHTML("beforeend", '<div class="hint rich">' + clean(q.Hint.content) + '</div>');
       if (ac.children.length) a.append(ac);
       return a;
@@ -1411,6 +1545,8 @@
       if (!x) return; const t = x.dataset.a;
       if (t === "hint") { H[k] = !H[k]; refresh(k) }
       else if (t === "show") { D[k] = true; refresh(k) }
+      else if (t === "zoom") { const im = x.querySelector("img"); $("#dgi").src = im.src; $("#dgi").alt = im.alt; $("#dg").showModal() }
+      else if (t === "retry") { delete FIG[k]; RT[k] = 1; refresh(k) }
       else if (t === "next") { const nx = VIEW[VIEW.findIndex(v => v._i === k) + 1]; if (nx) $('[data-k="' + nx._i + '"]').scrollIntoView({ behavior: "smooth", block: "center" }) }
       else if (t === "exp") openExp(q);
       else if (t === "read") speak(q);
@@ -1432,10 +1568,10 @@
 
     /* ---- read aloud ---- */
     let reading = false, spk = -1;
-    const plainQ = q => txt(q.Question.content) + ". " + q.Question.options.map((o, i) => "Option " + L[i] + ". " + (o && o.type === "image" ? "a picture" : txt(oc(o)))).join(". ");
+    const plainQ = q => txt(q.Question.content) + ". " + (imgSrc(q) ? "A diagram accompanies this question. " : "") + q.Question.options.map((o, i) => "Option " + L[i] + ". " + (o && o.type === "image" ? "a picture" : txt(oc(o)))).join(". ");
     function say(t, end) { const u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = SET.rate; u.pitch = SET.pitch; const v = speechSynthesis.getVoices().find(v => v.voiceURI === SET.uri); if (v) u.voice = v; u.onend = u.onerror = end; speechSynthesis.speak(u) }
     function stop() { reading = false; if (tts) speechSynthesis.cancel(); spk = -1; syncListen(); $("#rat").textContent = "Read all" }
-    function syncListen() { document.querySelectorAll('[data-a="read"]').forEach(b => { b.textContent = +b.closest(".q").dataset.k === spk ? "Stop" : "Listen" }) }
+    function syncListen() { document.querySelectorAll('[data-a="read"]').forEach(b => { b.innerHTML = +b.closest(".q").dataset.k === spk ? ICO.stop + "Stop" : ICO.listen + "Listen" }) }
     function speak(q) { const k = q._i; if (spk === k) return stop(); stop(); spk = k; syncListen(); say(plainQ(q), () => { if (spk === k) { spk = -1; syncListen() } }) }
     function readAll() {
       if (reading) return stop(); let i = 0; reading = true; $("#rat").textContent = "Stop";
@@ -1461,7 +1597,7 @@
     /* ---- quiz ---- */
     function dockUI() { $("#qzt").textContent = mode === "study" ? "Start quiz" : sub ? "Exit quiz" : "Submit"; $("#bt").disabled = mode === "quiz" && !sub }
     function tick() { const t = $("#tm"); t.hidden = false; t.textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"); t.classList.toggle("low", left < 60); if (left <= 10 && left > 0) sndTap() }
-    $("#qz").onclick = () => { if (mode === "study") { const p = topic ? ALL.filter(q => (q.topics || []).includes(topic)) : ALL; $("#qn").max = p.length; $("#qn").value = Math.min(40, p.length); $("#dq").showModal() } else if (!sub) submit(); else { mode = "study"; clearInterval(T); reset() } };
+    $("#qz").onclick = () => { if (!ALL.length) return; if (mode === "study") { const p = topic ? ALL.filter(q => (q.topics || []).includes(topic)) : ALL; $("#qn").max = p.length; $("#qn").value = Math.min(40, p.length); $("#dq").showModal() } else if (!sub) submit(); else { mode = "study"; clearInterval(T); reset() } };
     $("#go").onclick = () => {
       const p = (topic ? ALL.filter(q => (q.topics || []).includes(topic)) : ALL).slice();
       if ($("#qs").checked) for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[p[i], p[j]] = [p[j], p[i]] }
@@ -1510,7 +1646,28 @@
 
     /* ---- sounds (synthesised, no audio files) ---- */
     let SND = ls.get("jambpq-sound") !== false, AC;
-    function tone(seq) { if (!SND) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); let t = AC.currentTime; seq.forEach(([f, d, ty]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = ty || "sine"; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.2, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .02); t += d * .85 }) } catch (e) { } }
+    function tone(seq) {
+      if (!SND) return;
+      try {
+        AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+        if (AC.state === "suspended") AC.resume();
+
+        let t = AC.currentTime;
+        seq.forEach(([f, d, ty]) => {
+          const o = AC.createOscillator(), g = AC.createGain();
+          o.type = ty || "sine";
+          o.frequency.value = f;
+          g.gain.setValueAtTime(.0001, t);
+          g.gain.exponentialRampToValueAtTime(.2, t + .02);
+          g.gain.exponentialRampToValueAtTime(.0001, t + d);
+          o.connect(g);
+          g.connect(AC.destination);
+          o.start(t);
+          o.stop(t + d + .02);
+          t += d * .85
+        })
+      } catch (e) { }
+    }
     const sndTap = () => tone([[540, .07]]), sndOk = () => tone([[660, .12], [880, .22]]), sndNo = () => tone([[300, .18, "triangle"], [190, .32, "triangle"]]);
     function snUI() { $("#snt").textContent = SND ? "Sound on" : "Sound off"; $("#sn").setAttribute("aria-pressed", SND) }
     $("#sn").onclick = () => { SND = !SND; ls.set("jambpq-sound", SND); snUI(); if (SND) sndOk() }; snUI();
@@ -1518,7 +1675,6 @@
     /* ---- tools menu + reset ---- */
     $("#tk").onclick = () => $("#dk").showModal();
     $("#dk").addEventListener("click", e => { if (e.target.closest(".tl button:not(#sn)")) $("#dk").close() });
-    $("#op2").onclick = () => $("#fi").click();
     $("#rst").onclick = () => { $("#zm").textContent = mode === "quiz" ? "This ends the quiz and clears your answers." : "Your answers and hints for this paper will be cleared."; $("#dz").showModal() };
     $("#zgo").onclick = () => { $("#dz").close(); mode = "study"; clearInterval(T); $("#tm").hidden = true; stop(); reset() };
 
@@ -1545,6 +1701,7 @@
     gameUI();
 
     addEventListener("scroll", () => $("header").classList.toggle("s", scrollY > 10), { passive: true });
+    $("#dg").addEventListener("click", () => $("#dg").close());
 
     /* ---- theme, dialogs, file loading ---- */
     const dark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
@@ -1552,13 +1709,18 @@
     const st = ls.get("jambpq-theme"); if (st) document.documentElement.dataset.theme = st; icon();
     $("#th").onclick = () => { const n = dark() ? "light" : "dark"; document.documentElement.dataset.theme = n; ls.set("jambpq-theme", n); icon() };
     document.querySelectorAll("dialog").forEach(d => { d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-c]")) d.close() }); d.addEventListener("close", () => { if (d.id === "dv" || d.id === "dx") speechSynthesis.cancel() }) });
-    function load(text) { try { start(JSON.parse(text)) } catch (e) { $("#nt").hidden = false; $("#nm").textContent = e instanceof SyntaxError ? "That file isn’t valid JSON." : e.message } }
-    $("#op").onclick = () => $("#fi").click();
-    $("#fi").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(load); e.target.value = "" };
-    addEventListener("dragover", e => e.preventDefault());
-    addEventListener("drop", e => { e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) f.text().then(load) });
+    const KEY = "jambpq-exam-paper", LOADER_URL = "load.html";
+    function empty(m) { $("#h1").textContent = "No paper loaded"; $("#sub").textContent = "Load a question paper to start practising."; $("#list").replaceChildren(); $("#nt").hidden = false; $("#nm").textContent = m; $("#sp").hidden = false; document.title = "Practice · JAMB PQ" }
+    $("#sp").onclick = () => start(SAMPLE, 1);
+
+
+
     addEventListener("pagehide", () => { if (tts) speechSynthesis.cancel() });
-    (async () => { const raw = new URLSearchParams(location.search).get("src") || "view.json"; try { const u = new URL(raw, location.href); if (u.origin !== location.origin) throw 0; const r = await fetch(u, { cache: "no-store" }); if (!r.ok) throw 0; start(await r.json()) } catch (e) { start(SAMPLE, 1) } })();
+    (() => {
+      let raw = null; try { raw = localStorage.getItem(KEY) } catch (e) { }
+      if (!raw) return empty("No paper has been saved in this browser yet.");
+      try { start(JSON.parse(raw)) } catch (e) { empty(e instanceof SyntaxError ? "The saved paper is not valid JSON." : e.message) }
+    })();
   </script>
 </body>
 

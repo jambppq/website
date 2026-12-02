@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf5" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d1a13" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<title>Load a paper · JAMB PQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10221a;--muted:#52645a;--paper:#fbfaf5;--sheet:#fff;--line:#dfe5df;--green:#0d5c3a;--final:#0d5c3a;--btn:#0d5c3a;--btnh:#08402a;--onbtn:#fff;--pencil:#f4c430;--ok:#0d7a44;--bad:#b3261e;--okt:rgba(13,122,68,.1);--badt:rgba(179,38,30,.08);--bar:color-mix(in srgb,var(--paper) 92%,transparent);--font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--sh:0 18px 40px -24px rgba(8,64,42,.45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--ink:#eef3ee;--muted:#a3b3a9;--paper:#0d1a13;--sheet:#14261c;--line:#26402f;--green:#2fa36b;--final:#14573a;--btn:#1f8a58;--btnh:#2fa36b;--ok:#3fbf83;--bad:#ff8a80;--okt:rgba(63,191,131,.14);--badt:rgba(255,138,128,.12);--sh:0 18px 40px -24px rgba(0,0,0,.8)}}
+*,*::before,*::after{box-sizing:border-box}*{margin:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{font:1rem/1.6 var(--font);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:21}
+button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:2px}
+.w{max-width:40rem;margin-inline:auto;padding-inline:max(1rem,env(safe-area-inset-left,0px)) max(1rem,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bar);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:3.5rem;color:var(--muted);font-size:.9rem;font-weight:600}
+.logo{display:flex;align-items:center;gap:.5rem;color:var(--ink);font-weight:800;font-size:1.1rem;text-decoration:none}
+.logo i{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--green);color:#fff;font:800 .75rem var(--font);box-shadow:0 2px 6px -2px rgba(8,64,42,.6)}
+main{padding-block:1.75rem 3rem}
+h1{font-size:clamp(1.6rem,1.2rem + 2vw,2.2rem);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.lead{margin:.5rem 0 1.5rem;color:var(--muted)}
+.card{margin-bottom:1rem;padding:1.25rem;background:var(--sheet);border:1px solid var(--line);border-radius:1.25rem;box-shadow:var(--sh)}
+.card h2{font-size:1.05rem;font-weight:800;margin-bottom:.75rem;overflow-wrap:anywhere}
+.drop{display:flex;flex-direction:column;align-items:center;gap:.35rem;margin-bottom:1rem;padding:2rem 1rem;text-align:center;background:var(--sheet);border:2px dashed var(--line);border-radius:1.25rem;cursor:pointer;transition:border-color .15s,background .15s}
+.drop.on{border-color:var(--green);background:var(--okt)}.drop b{font-size:1.05rem}.drop span{color:var(--muted);font-size:.9rem}
+.ic{width:2.2rem;height:2.2rem;fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.6rem;margin-bottom:1.1rem}
+.facts div{padding:.6rem .75rem;background:var(--paper);border:1px solid var(--line);border-radius:.8rem;min-width:0}
+.facts dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}.facts dd{font-weight:800;overflow-wrap:anywhere}
+label.f{display:block;margin-bottom:.35rem;font-weight:600;font-size:.92rem}
+input[type=text]{display:block;width:100%;min-height:2.75rem;padding:0 .8rem;background:var(--paper);border:1px solid var(--line);border-radius:.75rem;font-family:ui-monospace,Menlo,monospace;font-size:.9rem}
+.hint{margin:.4rem 0 1.1rem;color:var(--muted);font-size:.82rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.55rem 1.3rem;background:var(--btn);color:var(--onbtn);font-weight:600;text-decoration:none;border:2px solid var(--btn);border-radius:.75rem;transition:background .15s,transform .1s}
+.btn.gh{background:transparent;color:var(--ink);border-color:var(--line)}.btn:active{transform:scale(.97)}
+.msg{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:.8rem 1rem;border-radius:.9rem;font-weight:600}.msg.ok{background:var(--okt);color:var(--ok)}.msg.no{background:var(--badt);color:var(--bad)}
+.cur{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}.cur p{color:var(--muted);font-size:.92rem}.cur b{color:var(--ink)}
+@media (hover:hover){.btn:hover{background:var(--btnh);border-color:var(--btnh)}.btn.gh:hover{background:transparent;border-color:var(--ink)}.drop:hover{border-color:var(--green)}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="./"><i>JQ</i>JAMB PQ</a><span>Paper loader</span></div></header>
+<main class="w">
+  <h1>Load a question paper</h1>
+  <p class="lead">Pick a JSON paper from your device. It is saved in this browser and opens in the practice page.</p>
+
+  <section class="card cur" id="cur" hidden>
+    <p id="curt"></p>
+    <div class="row"><a class="btn" id="go" href="practice.html">Open practice</a><button class="btn gh" id="rm" type="button">Remove</button></div>
+  </section>
+
+  <label class="drop" id="drop" for="fi">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+    <b>Choose a JSON file</b><span>or drop it here</span>
+  </label>
+  <input type="file" id="fi" accept=".json,application/json" hidden>
+
+  <section class="card" id="prev" hidden>
+    <h2 id="pt"></h2>
+    <dl class="facts" id="facts"></dl>
+    <label class="f" for="key">Save as</label>
+    <input type="text" id="key" value="jambpq-exam-paper" spellcheck="false" autocomplete="off" autocapitalize="off">
+    <p class="hint">The practice page reads <b>jambpq-exam-paper</b>. Change the name only if you know why.</p>
+    <div class="row"><button class="btn" id="save" type="button">Save to this browser</button><button class="btn gh" id="again" type="button">Choose another</button></div>
+  </section>
+
+  <p class="msg" id="msg" role="status" hidden></p>
+</main>
+
+<script>
+"use strict";
+const DEFAULT_KEY="jambpq-exam-paper",PRACTICE_URL="practice.html";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let text="";
+
+function info(d){
+  const q=d.filter(x=>x&&x.Question&&Array.isArray(x.Question.options)&&x.Question.options.length>1),
+        h=d.find(x=>x&&x.type==="head")||{},s=h.subject||(q[0]&&q[0].subject)||{};
+  return{n:q.length,label:s.display_name||String(s.slug||"Unknown").replace(/-/g," "),year:h.year||(q[0]&&q[0].year)||"–",
+    img:q.filter(x=>x.image||x.img||x.Question.image).length,top:new Set(q.flatMap(x=>x.topics||[])).size};
+}
+function msg(h,kind){const m=$("#msg");m.hidden=!h;m.className="msg "+(kind||"ok");m.innerHTML=h||""}
+function resetPick(){text="";$("#prev").hidden=true;$("#fi").value=""}
+
+function read(f){
+  f.text().then(t=>{
+    try{
+      const d=JSON.parse(t);
+      if(!Array.isArray(d))throw Error("The file must contain a list of questions.");
+      const i=info(d);if(!i.n)throw Error("No multiple-choice questions were found in this file.");
+      text=JSON.stringify(d);
+      $("#pt").textContent=f.name;
+      $("#facts").innerHTML=[["Subject",i.label],["Year",i.year],["Questions",i.n],["Diagrams",i.img],["Topics",i.top]].map(r=>"<div><dt>"+r[0]+"</dt><dd>"+esc(r[1])+"</dd></div>").join("");
+      $("#prev").hidden=false;msg("");
+    }catch(e){resetPick();msg(esc(e instanceof SyntaxError?"That file isn’t valid JSON.":e.message),"no")}
+  });
+}
+
+/* what is already saved under the default name */
+function status(){
+  let raw=null;try{raw=localStorage.getItem(DEFAULT_KEY)}catch(e){}
+  if(!raw){$("#cur").hidden=true;return}
+  try{const i=info(JSON.parse(raw));$("#curt").innerHTML="Saved paper: <b>"+esc(i.label)+" "+esc(i.year)+"</b> · "+i.n+" questions";$("#go").href=PRACTICE_URL;$("#cur").hidden=false}
+  catch(e){$("#curt").textContent="A saved paper was found but it can’t be read.";$("#cur").hidden=false}
+}
+
+$("#fi").onchange=e=>{const f=e.target.files[0];if(f)read(f)};
+const dz=$("#drop");
+["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("on")}));
+["dragleave","drop"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove("on")}));
+dz.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)read(f)});
+
+$("#again").onclick=()=>{resetPick();msg("");$("#fi").click()};
+$("#save").onclick=()=>{
+  const k=$("#key").value.trim()||DEFAULT_KEY;
+  try{localStorage.setItem(k,text)}catch(e){return msg("Couldn’t save. Browser storage is full or blocked.","no")}
+  msg("Saved as <b>"+esc(k)+"</b>. <a class='btn' href='"+PRACTICE_URL+"'>Start practising</a>");status();
+};
+$("#rm").onclick=()=>{try{localStorage.removeItem(DEFAULT_KEY)}catch(e){}msg("The saved paper was removed.");status()};
+status();
+</script>
+</body>
+</html>

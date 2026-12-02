@@ -2,7 +2,7 @@
    config.js — every setting a developer is likely to change lives here.
    ========================================================================== */
 
-export const PRACTICE_URL = 'practice.html';          // receives ?subject=&year=&mode=practice|cbt
+export const PRACTICE_URL = '/view/';          // receives ?subject=&year=&mode=practice|cbt
 export const STORE_KEY = 'jambpq-dashboard-v1';       // localStorage key (shared with the practice page)
 
 export const ENGLISH = 'Use of English';              // compulsory in UTME
