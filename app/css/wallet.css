@@ -104,3 +104,11 @@
   width: 1.375rem; height: 1.375rem; box-shadow: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23f5b82e' stroke='%23b97a00' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='%23ffd465' stroke='%23b97a00'/%3E%3Cpath fill='%23a86d00' d='M12 7l1.3 3.2 3.4.3-2.6 2.2.8 3.4-2.9-1.8-2.9 1.8.8-3.4-2.6-2.2 3.4-.3z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+
+/* ---------- Icons ---------- */
+.fund-btn, .wallet-link, .my-address { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); }
+.nav-fund { gap: var(--s1); }
+.sub { grid-template-columns: auto minmax(0, 1fr) auto; }
+.sub .subj-icon { grid-column: 1; grid-row: 1 / span 2; }
+.sub .subj-name, .sub .sub-pct { grid-column: 2; }
+.sub .btn-mini { grid-column: 3; }

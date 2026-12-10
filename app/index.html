@@ -55,7 +55,7 @@
         </ul>
         <div class="wallet-nav">
           <button class="coin-chip" id="coinChip" type="button"><span class="coin" aria-hidden="true"></span><b data-balance>–</b><span class="sr-only">coins available. Open history</span></button>
-          <button class="btn btn-sm nav-fund" data-fund type="button">Fund</button>
+          <button class="btn btn-sm nav-fund" data-fund type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Fund</button>
         </div>
       </nav>
     </div>
@@ -89,7 +89,7 @@
           <!-- Both are filled in by the CustomSelect component -->
           <div class="cselect--subject" id="subjectSelect"></div>
           <div class="cselect--year" id="yearSelect"></div>
-          <button class="btn btn-cta" id="pGo" type="button">Start practice</button>
+          <button class="btn btn-cta" id="pGo" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Start practice</button>
         </div>
 
         <p class="hint">Want exam conditions? <a href="/view/"><svg class="ic" aria-hidden="true"><use href="#i-cbt" /></svg>Take a full CBT mock</a></p>
@@ -99,7 +99,7 @@
       <section class="wallet fade-in" id="wallet" aria-labelledby="walletTitle">
         <div class="wallet-top">
           <h2 id="walletTitle">Available coins</h2>
-          <button class="wallet-link" id="historyBtn" type="button">History</button>
+          <button class="wallet-link" id="historyBtn" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>History</button>
         </div>
         <div class="wallet-row">
           <b class="wallet-balance" data-balance>–</b>
@@ -109,7 +109,7 @@
         <p class="wallet-note" id="walletNote" role="status">Loading your wallet…</p>
         <div class="wallet-foot">
           <p>JAMB PQ · <strong id="walletUser">Candidate</strong></p>
-          <button class="fund-btn" data-fund type="button"><span aria-hidden="true">₦</span> Fund wallet</button>
+          <button class="fund-btn" data-fund type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1V7Zm0 0 11-3v3M16 13.5h1"/></svg>Fund wallet</button>
         </div>
       </section>
 
@@ -253,7 +253,7 @@ return
       <button type="button" data-for="me" aria-pressed="true">Myself</button>
       <button type="button" data-for="friend" aria-pressed="false">A friend</button>
     </div>
-    <button class="linkbtn my-address" id="myAddress" type="button" hidden>Copy my wallet address</button>
+    <button class="linkbtn my-address" id="myAddress" type="button" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>Copy my wallet address</span></button>
     <div id="friendBox" hidden>
       <label class="field-label" for="friendAddress">Friend’s wallet address</label>
       <input id="friendAddress" type="text" placeholder="0x…" autocomplete="off" autocapitalize="none" spellcheck="false">
@@ -269,7 +269,7 @@ return
   <dialog id="historyDlg" aria-labelledby="historyTitle">
     <h2 id="historyTitle">Coin history</h2>
     <ul id="historyList"></ul>
-    <a class="all-link" href="./history.html">View all history</a>
+    <a class="all-link" href="./history.html">View all history<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     <div class="dlg-actions"><button class="btn btn-sm ghost" data-close type="button">Close</button></div>
   </dialog>
 

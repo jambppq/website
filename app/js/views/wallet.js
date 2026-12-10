@@ -73,7 +73,7 @@ function setRecipient(isFriend) {
   document.querySelectorAll('[data-for]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.for === 'friend') === isFriend));
   $('friendBox').hidden = !isFriend;
   $('myAddress').hidden = isFriend || !wallet?.address;
-  $('myAddress').textContent = 'Copy my wallet address';
+  $('myAddress').lastElementChild.textContent = 'Copy my wallet address';
   $('friendAddress').value = '';
   $('fundStatus').hidden = true;
   clearFriend(idleMessage());
@@ -81,8 +81,8 @@ function setRecipient(isFriend) {
 
 export function initWallet() {
   $('myAddress').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(wallet.address); $('myAddress').textContent = 'Address copied'; }
-    catch (e) { $('myAddress').textContent = wallet.address; }
+    try { await navigator.clipboard.writeText(wallet.address); $('myAddress').lastElementChild.textContent = 'Address copied'; }
+    catch (e) { $('myAddress').lastElementChild.textContent = wallet.address; }
   });
   document.querySelectorAll('[data-for]').forEach(b => b.addEventListener('click', () => setRecipient(b.dataset.for === 'friend')));
   $('friendAddress').addEventListener('input', () => {

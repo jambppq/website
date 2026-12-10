@@ -5,6 +5,7 @@
 import { $, esc, plural, sum, tone } from '../utils.js';
 import { subjectAverages } from '../metrics.js';
 import { goToPractice } from '../navigation.js';
+import { getSubjectIcon } from '../data/subject-icons.js';
 
 export function renderScores() {
   const rows = subjectAverages();
@@ -18,6 +19,7 @@ export function renderScores() {
 
   $('subs').innerHTML = rows.map(r => `
     <div class="sub">
+      <span class="subj-icon" aria-hidden="true">${getSubjectIcon(r.name).svg}</span>
       <span class="subj-name">${esc(r.name)}</span>
       <span class="sub-pct">${r.has ? `${r.avg}% accuracy` : 'No practice yet'}</span>
       <button class="btn-mini" type="button" data-subject="${esc(r.name)}" aria-label="Practise ${esc(r.name)}">Practise</button>
