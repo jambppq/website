@@ -71,6 +71,5 @@ export function initStartPractice() {
 
   const start = () => goToPractice(subjectSelect.value, yearSelect.value);
   $('pGo').addEventListener('click', start);
-  $('navStart').addEventListener('click', start);
   $('startCbt').addEventListener('click', goToCbt);
 }

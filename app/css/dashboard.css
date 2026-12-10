@@ -27,15 +27,6 @@ nav { display: flex; align-items: center; justify-content: space-between; height
 .nav-list { display: none; align-items: center; gap: var(--s4); }   /* shown from 768px */
 .nav-list a { font-size: var(--fs-small); color: var(--label-2); text-decoration: none; transition: color var(--ease); }
 .nav-list a[aria-current="true"] { color: var(--label); font-weight: 600; }
-.nav-list li:last-child a {                                          /* last link = CTA pill */
-  padding: var(--s2) var(--s3);
-  background: var(--primary);
-  color: var(--on-primary);
-  font-weight: 600;
-  border-radius: var(--r-pill);
-}
-.nav-start { display: inline-flex; }                                 /* phone-only button, hidden from 768px */
-
 .tabbar {
   position: fixed;
   left: 0; right: 0; bottom: 0;
@@ -189,7 +180,7 @@ nav { display: flex; align-items: center; justify-content: space-between; height
 
 @media (min-width: 768px) {
   body { padding-bottom: env(safe-area-inset-bottom, 0px); }         /* no tab bar on tablets+ */
-  .tabbar, .nav-start { display: none; }
+  .tabbar { display: none; }
   .nav-list { display: flex; }
 
   .hero-cta { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); }

@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="./css/date-picker.css">
   <link rel="stylesheet" href="./css/details-dialog.css">
   <link rel="stylesheet" href="./css/dashboard.css">
+  <link rel="stylesheet" href="./css/wallet.css">
 </head>
 
 <body>
@@ -51,9 +52,11 @@
           <li><a href="#start">Start practice</a></li>
           <li><a href="#scores">Your scores</a></li>
           <li><a href="#recent">Recent practice</a></li>
-          <li><a class="btn" href="#start">Start practising</a></li>
         </ul>
-        <button class="btn btn-sm nav-start" id="navStart" type="button">Start practice</button>
+        <div class="wallet-nav">
+          <button class="coin-chip" id="coinChip" type="button"><span class="coin" aria-hidden="true"></span><b data-balance>–</b><span class="sr-only">coins available. Open history</span></button>
+          <button class="btn btn-sm nav-fund" data-fund type="button">Fund</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -92,23 +95,21 @@
         <p class="hint">Want exam conditions? <a href="/view/"><svg class="ic" aria-hidden="true"><use href="#i-cbt" /></svg>Take a full CBT mock</a></p>
       </section>
 
-      <!-- ===== Stats strip (views/stats.js) ===== -->
-      <section class="stats fade-in" aria-label="Recent activity">
-        <div class="stat">
-          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
-          <b class="stat-value" id="sToday">0</b><span class="stat-label">Questions today</span><small class="stat-hint" id="sTodayHint">No practice yet</small>
+      <!-- ===== Wallet (views/wallet.js) ===== -->
+      <section class="wallet fade-in" id="wallet" aria-labelledby="walletTitle">
+        <div class="wallet-top">
+          <h2 id="walletTitle">Available coins</h2>
+          <button class="wallet-link" id="historyBtn" type="button">History</button>
         </div>
-        <div class="stat">
-          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3" /><path d="M8 2.5v4M16 2.5v4M3 10h18" /></svg></span>
-          <b class="stat-value" id="sWeek">0</b><span class="stat-label">This week</span><small class="stat-hint" id="sWeekHint">Practise to see your average</small>
+        <div class="wallet-row">
+          <b class="wallet-balance" data-balance>–</b>
+          <button class="wallet-icon" id="eyeBtn" type="button" aria-label="Hide balance" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+          <button class="wallet-icon" id="reloadBtn" type="button" aria-label="Refresh balance"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></svg></button>
         </div>
-        <div class="stat">
-          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="1" /></svg></span>
-          <b class="stat-value" id="sAcc">0%</b><span class="stat-label">Accuracy</span><small class="stat-hint" id="sAccHint">This week</small>
-        </div>
-        <div class="stat">
-          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s5 4.5 5 9.5a5 5 0 0 1-10 0c0-2 1-3.5 1-3.5s.5 2.5 2 3c-.5-2.5 2-9 2-9Z" /></svg></span>
-          <b class="stat-value" id="sStreak">0</b><span class="stat-label">Day streak</span><small class="stat-hint" id="sStreakHint">Start today</small>
+        <p class="wallet-note" id="walletNote" role="status">Loading your wallet…</p>
+        <div class="wallet-foot">
+          <p>JAMB PQ · <strong id="walletUser">Candidate</strong></p>
+          <button class="fund-btn" data-fund type="button"><span aria-hidden="true">₦</span> Fund wallet</button>
         </div>
       </section>
 
@@ -246,20 +247,34 @@ return
     </form>
   </dialog>
 
+  <dialog id="fundDlg" aria-labelledby="fundTitle">
+    <h2 id="fundTitle">Fund wallet</h2>
+    <div class="seg" role="group" aria-label="Who are the coins for?">
+      <button type="button" data-for="me" aria-pressed="true">Myself</button>
+      <button type="button" data-for="friend" aria-pressed="false">A friend</button>
+    </div>
+    <button class="linkbtn my-address" id="myAddress" type="button" hidden>Copy my wallet address</button>
+    <div id="friendBox" hidden>
+      <label class="field-label" for="friendAddress">Friend’s wallet address</label>
+      <input id="friendAddress" type="text" placeholder="0x…" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <div class="friend" id="friendCard" hidden><img id="friendPic" alt="" hidden><span class="initial" id="friendInitial" aria-hidden="true"></span><b id="friendName"></b></div>
+      <p class="field-hint" id="friendMsg" role="status"></p>
+    </div>
+    <p class="card-hint" id="fundHint">Choose how many coins to buy.</p>
+    <div class="packs" id="packs"></div>
+    <p class="dlg-status" id="fundStatus" role="alert" hidden></p>
+    <div class="dlg-actions"><button class="btn btn-sm ghost" data-close type="button">Close</button></div>
+  </dialog>
+
+  <dialog id="historyDlg" aria-labelledby="historyTitle">
+    <h2 id="historyTitle">Coin history</h2>
+    <ul id="historyList"></ul>
+    <a class="all-link" href="./history.html">View all history</a>
+    <div class="dlg-actions"><button class="btn btn-sm ghost" data-close type="button">Close</button></div>
+  </dialog>
+
   <!-- ES module entry point. Needs a web server (not file://): `python -m http.server` -->
   <script type="module" src="./js/main.js"></script>
 </body>
 
 </html>
-
-<!-- Recent activity div should be replaced 
-
-with a wallet div.
-
-user.wallet= {
-  address : 0x03843f8h348hf4h3fj,
-  balance : 499
-}
-
-fund wallet and history btn
--->

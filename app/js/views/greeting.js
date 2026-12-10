@@ -22,6 +22,7 @@ export function renderGreeting() {
   if (avatar) pic.src = avatar;
   $('hiGreet').textContent = greetingForHour(new Date().getHours());
   $('name').textContent = name || 'Candidate';
+  $('walletUser').textContent = name || 'Candidate';
 
   const streak = currentStreak();
   const parts = [streak ? `${streak}-day streak` : 'Start a new streak today'];

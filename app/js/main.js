@@ -17,7 +17,7 @@ import { DEMO, STORE_KEY } from './config.js';
 import { $ } from './utils.js';
 import { store, storageAvailable } from './state.js';
 import { renderGreeting } from './views/greeting.js';
-import { renderStats } from './views/stats.js';
+import { initWallet, loadWallet } from './views/wallet.js';
 import { renderScores, initScores } from './views/scores.js';
 import { renderRecent, initRecent } from './views/recent.js';
 import { renderStartPractice, initStartPractice } from './views/start-practice.js';
@@ -28,7 +28,6 @@ import { initChrome, updateScrollState } from './chrome.js';
 function renderAll() {
   renderGreeting();
   renderStartPractice();
-  renderStats();
   renderScores();
   renderRecent();
   updateScrollState();
@@ -36,6 +35,7 @@ function renderAll() {
 
 /** Re-read storage, then redraw (not in ?demo mode). */
 function refresh() {
+  loadWallet();
   if (DEMO) return;
   store.reload();
   renderAll();
@@ -49,7 +49,9 @@ initStartPractice();
 initScores();
 initRecent();
 initDetailsDialog({ onSave: renderAll });
+initWallet();
 renderAll();
+loadWallet();
 
 /* Keep numbers fresh when returning from the practice page, switching tabs, or after midnight */
 window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });

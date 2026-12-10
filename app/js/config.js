@@ -41,3 +41,12 @@ export const AVATAR_UPLOAD_URL = '';
 export const AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 export const AVATAR_MAX_BYTES = 5 * 1024 * 1024;      // picked file limit (we resize before sending)
 export const AVATAR_SIZE = 256;                       // final square size in px
+
+/* ---------- Wallet ----------
+   WALLET_URL = '' uses the mock wallet in services/wallet.js.
+   GET  WALLET_URL -> { address, balance, history: [{ id, t, amount, label }] }
+   POST FUND_URL { coins } -> { checkoutUrl }   (the SERVER sets the price and credits the coins) */
+export const WALLET_URL = '';
+export const FUND_URL = '';                 // POST { coins, to? } (to = friend's wallet address)
+export const LOOKUP_URL = '';               // GET ?address= -> { username, avatar }
+export const COIN_PACKS = [100, 250, 500, 1000];

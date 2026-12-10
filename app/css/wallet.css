@@ -1,0 +1,106 @@
+/* wallet.css — header balance, wallet card, fund + history dialogs */
+.wallet-nav { display: flex; align-items: center; gap: var(--s2); }
+.coin-chip {
+  display: inline-flex; align-items: center; gap: var(--s2); min-height: 2.5rem; padding: 0 var(--s3);
+  background: var(--fill); color: var(--label); border: 0; border-radius: var(--r-pill);
+  font: 600 var(--fs-small) var(--font); font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.coin { flex: none; width: 1em; height: 1em; border-radius: 50%; background: #f5b82e; box-shadow: inset 0 0 0 .15em #c98a00; }
+
+.wallet {
+  padding: var(--s4); color: #fff; border-radius: var(--r-card);
+  background:
+    radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.5px) 0 0 / 2.5rem 2.5rem,
+    radial-gradient(circle at 0 100%, rgba(255,107,53,.2), transparent 45%),
+    radial-gradient(circle at 100% 0, rgba(0,130,110,.4), transparent 50%),
+    #041b40;
+}
+.wallet :focus-visible { outline-color: #fff; }
+.wallet-tag { display: inline-flex; align-items: center; gap: var(--s2); padding: var(--s1) var(--s3); border: 1px solid rgba(255,255,255,.2); border-radius: var(--r-pill); background: rgba(255,255,255,.08); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.wallet-tag::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #12b76a; }
+.wallet h2 { margin-top: var(--s3); font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: #a9b6cc; }
+.wallet-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.wallet-balance { margin-right: var(--s2); font-size: 3.25rem; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.wallet-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: var(--r-icon); cursor: pointer; }
+.wallet-icon:disabled { opacity: .5; }
+.slash { display: none; }
+[aria-pressed="true"] .slash { display: inline; }
+.wallet-note { min-height: 1.25rem; font-size: var(--fs-caption); color: #a9b6cc; }
+.wallet-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin-top: var(--s3); font-size: var(--fs-small); color: #a9b6cc; }
+.wallet-foot strong { color: #fff; }
+.fund-btn { min-height: 3.5rem; padding: 0 var(--s5); background: #ff6b35; color: #fff; font: 700 1.0625rem var(--font); border: 0; border-radius: var(--r-pill); box-shadow: 0 8px 24px rgba(255,107,53,.35); cursor: pointer; }
+@media (max-width: 479px) { .fund-btn { width: 100%; } }
+@media (min-width: 768px) { .nav-list { margin-left: auto; } }
+
+.packs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin-block: var(--s3); }
+.tx { display: flex; justify-content: space-between; gap: var(--s3); padding-block: var(--s2); border-bottom: .5px solid var(--sep); }
+.tx small { display: block; color: var(--label-2); font-size: var(--fs-caption); }
+.tx .in { color: var(--ok); }
+#historyDlg .dlg-actions { margin-top: var(--s3); }
+
+/* ---------- Polish: one fund colour, compact card, 44px targets, bottom sheets ---------- */
+.nav-fund, .fund-btn { background: #ff6b35; color: #1d0a02; }
+.coin-chip, .nav-fund { min-height: 2.75rem; }
+.wallet-top { display: flex; align-items: center; justify-content: space-between; }
+.wallet h2 { margin: 0; font-size: var(--fs-small); font-weight: 500; letter-spacing: 0; text-transform: none; }
+.wallet-link { min-height: 2.75rem; padding: 0 var(--s2); margin-right: calc(-1 * var(--s2)); background: none; border: 0; color: #8fc7ff; font: 600 var(--fs-small) var(--font); cursor: pointer; }
+.wallet-balance { font-size: 3rem; font-weight: 700; letter-spacing: -.03em; }
+.wallet-icon { border: 0; border-radius: 50%; }
+.wallet-note:empty { display: none; }
+.wallet-foot { padding-top: var(--s3); border-top: .5px solid rgba(255,255,255,.16); }
+.fund-btn { min-height: 3rem; padding: 0 var(--s4); font-size: 1rem; box-shadow: none; }
+.packs .btn { min-height: 3.5rem; border-radius: var(--r-icon); }
+
+/* Press feedback + hover */
+.coin-chip, .wallet-icon, .wallet-link, .fund-btn { transition: transform var(--ease), filter var(--ease); }
+.coin-chip:active, .wallet-icon:active, .wallet-link:active, .fund-btn:active { transform: scale(.96); filter: brightness(.9); }
+@media (hover: hover) { .nav-fund:hover, .fund-btn:hover { background: #ff7d4d; color: #1d0a02; } }
+
+/* Quieter text buttons in the greeting */
+.name { text-decoration: none; }
+
+/* Dialogs slide up as sheets on phones */
+@media (max-width: 599px) {
+  dialog { inset: auto 0 0 0; width: 100%; max-width: 100%; margin: 0; max-height: 90dvh; border-radius: var(--r-card) var(--r-card) 0 0; padding-bottom: calc(var(--s4) + env(safe-area-inset-bottom, 0px)); }
+  dialog[open] { animation: sheet .3s cubic-bezier(.2, .8, .2, 1); }
+  dialog::before { content: ""; display: block; width: 2.25rem; height: .3125rem; margin: calc(-1 * var(--s2)) auto var(--s3); border-radius: var(--r-pill); background: var(--fill); }
+  .dlg-actions .btn { flex: 1; min-height: var(--tap); }
+}
+@keyframes sheet { from { transform: translateY(100%); } }
+
+/* ---------- Colours: wallet follows the app's green tokens ---------- */
+.wallet {
+  background:
+    radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.5px) 0 0 / 2.5rem 2.5rem,
+    radial-gradient(circle at 100% 0, rgba(48,209,88,.22), transparent 55%),
+    #0d3a27;
+}
+.wallet h2, .wallet-note, .wallet-foot { color: #b7d3c4; }
+.wallet-link { color: #6ee7a0; }
+.nav-fund { background: var(--primary); color: var(--on-primary); }
+.fund-btn { background: #fff; color: #0b6b43; }
+@media (hover: hover) {
+  .nav-fund:hover { background: var(--primary-hover); color: var(--on-primary); }
+  .fund-btn:hover { background: #e8f5ee; color: #0b6b43; }
+}
+
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; margin-bottom: var(--s3); background: var(--fill); border-radius: var(--r-icon); }
+.seg button { min-height: 2.75rem; background: none; border: 0; border-radius: calc(var(--r-icon) - 2px); color: var(--label); font: 600 var(--fs-small) var(--font); cursor: pointer; }
+.seg [aria-pressed="true"] { background: var(--surface); }
+#friendBox { margin-bottom: var(--s3); }
+.friend { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s2); }
+.friend img, .friend .initial { width: 2.75rem; height: 2.75rem; border-radius: 50%; object-fit: cover; }
+.friend .initial { display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.packs .btn:disabled { opacity: .4; cursor: default; }
+.all-link { display: flex; align-items: center; justify-content: center; min-height: var(--tap); margin-top: var(--s2); color: var(--primary); font-weight: 600; text-decoration: none; }
+.history-page { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.history-page .wrap { max-width: 40rem; padding-block: var(--s3); }
+.history-page .seg { grid-template-columns: repeat(3, 1fr); margin-top: var(--s3); }
+.history-page .back { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--primary); font-weight: 600; text-decoration: none; }
+.my-address { min-height: 2.75rem; margin-bottom: var(--s2); }
+
+/* Coin symbol: gold rim, inner ring and a star */
+.coin {
+  width: 1.375rem; height: 1.375rem; box-shadow: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23f5b82e' stroke='%23b97a00' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='%23ffd465' stroke='%23b97a00'/%3E%3Cpath fill='%23a86d00' d='M12 7l1.3 3.2 3.4.3-2.6 2.2.8 3.4-2.9-1.8-2.9 1.8.8-3.4-2.6-2.2 3.4-.3z'/%3E%3C/svg%3E") center / contain no-repeat;
+}

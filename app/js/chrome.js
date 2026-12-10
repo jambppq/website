@@ -5,7 +5,7 @@
 import { $ } from './utils.js';
 
 const header = $('mainHeader');
-const navLinks = document.querySelectorAll('.tabbar a, .nav-list li:not(:last-child) a');
+const navLinks = document.querySelectorAll('.tabbar a, .nav-list a');
 let ticking = false;
 
 /** Header gets a bottom border after scrolling; the nav highlights the section in view. */
