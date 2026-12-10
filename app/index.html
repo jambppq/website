@@ -182,6 +182,41 @@
         </div>
 
         <!-- 3. UTME date: custom calendar (js/components/date-picker.js) -->
+<!-- 
+        
+CHANGE
+url/scores/best/cbt
+
+we'll integrate the backend with the front end to fetch the best cbt score and courses from the backend.
+for now use the following mock data to simulate the backend response.
+
+return 
+     {
+        cbt: 200,
+        //200/400
+        courses: [
+            {
+                name  : "english",
+                score : 180
+            },
+            {
+                name  : "Mathematics",
+                score : 200
+            },
+            {
+                name  : "agricultural science",
+                score : 150
+            },
+            {
+                name  : "Chemistry",
+                score : 170
+            }
+        ]
+      }
+
+-->
+
+
         <div class="field">
           <span class="field-label">UTME date</span>
           <div id="datePicker"></div>
@@ -216,3 +251,15 @@
 </body>
 
 </html>
+
+<!-- Recent activity div should be replaced 
+
+with a wallet div.
+
+user.wallet= {
+  address : 0x03843f8h348hf4h3fj,
+  balance : 499
+}
+
+fund wallet and history btn
+-->

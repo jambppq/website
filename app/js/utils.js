@@ -23,6 +23,8 @@ export const tone = (pct, hasData = true) => (!hasData ? '' : pct >= 70 ? 'good'
 const pad = n => String(n).padStart(2, '0');
 export const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;   // "2026-11-13"
 export const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+
+//n will be a date object, dayKey will be a string in the format YYYY-MM-DD, validDate will be a string in the format YYYY-MM-DD or an empty string if invalid
 export const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return d; };
 /** Whole-day counter, so two dates can be subtracted safely (ignores time of day). */
 export const dayNumber = d => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY_MS);

@@ -17,19 +17,63 @@
 
 import { STORE_KEY, ENGLISH, DEFAULT_COMBO, DEMO } from './config.js';
 import { daysAgo, dayKey, validDate } from './utils.js';
-
 /* ---------- Sample data for ?demo ---------- */
 function demoData() {
   const mk = (ago, s, c, n, y) => ({ t: daysAgo(ago).getTime(), s, c, n, y });
+  //ago will be a date object, dayKey will be a string in the format YYYY-MM-DD, validDate will be a string in the format YYYY-MM-DD or an empty string if invalid
+  //not a number
+  /*
+(ago, days ago
+ s, subject
+
+ c, score
+ n,  n 0of questions
+ y) year
+  */
+
+  /*
+  results = url/scores/
+  
+  [
+   {
+    date:DATE,
+    subject: ENGLISH,
+    score: 38,
+    total: 60,
+    year: 2019
+   }
+  ]
+  */
+
+
+
   return {
     name: 'Ada',
     avatar: '',
     combo: DEFAULT_COMBO,
     examDate: dayKey(daysAgo(-175)),
     results: [
-      mk(6, ENGLISH, 38, 60, 2019), mk(5, 'Mathematics', 22, 40, 2018), mk(4, 'Physics', 25, 40, 2020), mk(4, 'Chemistry', 35, 40, 2017),
-      mk(3, ENGLISH, 42, 60, 2021), mk(2, 'Mathematics', 27, 40, 2019), mk(1, 'Physics', 29, 40, 2021), mk(1, 'Chemistry', 39, 40, 2020),
-      mk(0, ENGLISH, 45, 60, 2022), mk(0, 'Mathematics', 30, 40, 2022)
+      mk(6, ENGLISH, 38, 60, 2019),
+      mk(3, ENGLISH, 42, 60, 2021),
+      mk(0, ENGLISH, 45, 60, 2022),
+
+
+
+      mk(5, 'Mathematics', 22, 40, 2018),
+      mk(2, 'Mathematics', 27, 40, 2019),
+
+
+      mk(1, 'Physics', 29, 40, 2021),
+      mk(4, 'Physics', 25, 40, 2020),
+
+
+      mk(4, 'Chemistry', 35, 40, 2017),
+      mk(1, 'Chemistry', 39, 40, 2020),
+      mk(0, 'Mathematics', 30, 40, 2022)
+
+
+
+
     ]
   };
 }

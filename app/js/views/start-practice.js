@@ -28,7 +28,7 @@ function renderYears() {
     .sort((a, b) => a.t - b.t)
     .forEach(r => { if (r.s === subject && r.y) latestByYear.set(String(r.y), percent(r.c, r.n)); });
 
-  const options = [{ value: 'all', label: 'All years' }];
+  const options = []; //all year is not allowed
   for (let year = LAST_YEAR; year >= FIRST_YEAR; year--) {
     const pct = latestByYear.get(String(year));
     options.push({ value: String(year), label: String(year), meta: pct === undefined ? '' : `${pct}%` });
